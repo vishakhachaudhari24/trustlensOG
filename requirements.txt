@@ -3,7 +3,11 @@ torch>=2.2.0
 torchvision>=0.17.0
 timm>=0.9.16
 grad-cam>=1.5.0
-opencv-python-headless>=4.9.0
+# All OpenCV flavours pinned to ONE version: mediapipe pulls opencv-contrib-python and
+# grad-cam pulls opencv-python, so unpinned copies overwrite each other and break cv2.
+opencv-python-headless==4.10.0.84
+opencv-python==4.10.0.84
+opencv-contrib-python==4.10.0.84
 mediapipe>=0.10.13
 pillow>=10.0.0
 numpy>=1.26.0,<2.0.0; python_version < "3.12"
